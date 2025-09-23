@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GAME_NAME - Blood Money Horror Games</title>
     <meta name="description" content="GAME_DESCRIPTION - Play GAME_NAME online for free at Blood Money Games. Experience the ultimate horror gaming experience.">
-    <meta name="keywords" content="GAME_NAME, blood money game, horror games, GAME_CATEGORY, free online games">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Blood Money Games">
     
@@ -15,6 +14,7 @@
     <meta property="og:title" content="GAME_NAME - Blood Money Horror Games">
     <meta property="og:description" content="GAME_DESCRIPTION - Play GAME_NAME online for free at Blood Money Games.">
     <meta property="og:image" content="https://blood-money.top/images/GAME_IMAGE">
+    <meta property="og:image:alt" content="GAME_NAME - Blood Money horror game">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
@@ -22,6 +22,7 @@
     <meta property="twitter:title" content="GAME_NAME - Blood Money Horror Games">
     <meta property="twitter:description" content="GAME_DESCRIPTION - Play GAME_NAME online for free at Blood Money Games.">
     <meta property="twitter:image" content="https://blood-money.top/images/GAME_IMAGE">
+    <meta property="twitter:image:alt" content="GAME_NAME - play online for free">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://blood-money.top/GAME_SLUG.html">
@@ -30,7 +31,6 @@
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="bingbot" content="index, follow">
     <meta name="language" content="English">
-    <meta name="revisit-after" content="1 days">
     <meta name="distribution" content="global">
     <meta name="rating" content="general">
     
@@ -65,39 +65,8 @@
     }
     </script>
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'apple-gray': {
-                            50: '#f9fafb',
-                            100: '#f3f4f6',
-                            200: '#e5e7eb',
-                            300: '#d1d5db',
-                            400: '#9ca3af',
-                            500: '#6b7280',
-                            600: '#4b5563',
-                            700: '#374151',
-                            800: '#1f2937',
-                            900: '#111827'
-                        },
-                        'apple-blue': {
-                            500: '#007AFF',
-                            600: '#0056CC',
-                            700: '#003D99'
-                        },
-                        'blood-red': {
-                            500: '#DC2626',
-                            600: '#B91C1C',
-                            700: '#991B1B'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS (Local Build) -->
+    <link href="dist/tailwind.css" rel="stylesheet">
     <style>
         .hero-title {
             background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 50%, #e5e7eb 100%);
@@ -225,7 +194,7 @@
                         GAME_DESCRIPTION
                     </p>
                     <div class="flex gap-4">
-                        <a href="GAME_URL" target="_blank" class="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg font-medium transition-colors text-lg">
+                    <a href="GAME_URL" target="_blank" rel="noopener noreferrer" class="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg font-medium transition-colors text-lg">
                             Play Now
                         </a>
                         <button onclick="toggleFullscreen()" class="bg-gray-600 hover:bg-gray-700 text-white px-8 py-3 rounded-lg font-medium transition-colors text-lg">
@@ -256,7 +225,8 @@
             </h2>
             <div class="bg-gray-900 rounded-2xl p-4">
                 <div class="aspect-video bg-gray-800 rounded-lg overflow-hidden">
-                    <iframe id="gameFrame" src="GAME_URL" class="w-full h-full game-iframe" frameborder="0" allowfullscreen></iframe>
+                    <iframe id="gameFrame" src="GAME_URL" class="w-full h-full game-iframe" frameborder="0" allowfullscreen allow="fullscreen; autoplay" title="Play GAME_NAME">
+                    </iframe>
                 </div>
             </div>
         </div>

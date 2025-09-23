@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Horror Games - Blood Money Games</title>
+    <link rel="canonical" href="https://blood-money.top/games.html">
     <meta name="description" content="Browse our complete collection of horror games. From survival horror to psychological thrillers, find your next favorite game.">
-    <meta name="keywords" content="horror games, survival horror, psychological horror, free games, online games">
+    
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1BWEW55QG5"></script>
@@ -17,39 +18,8 @@
       gtag('config', 'G-1BWEW55QG5');
     </script>
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'apple-gray': {
-                            50: '#f9fafb',
-                            100: '#f3f4f6',
-                            200: '#e5e7eb',
-                            300: '#d1d5db',
-                            400: '#9ca3af',
-                            500: '#6b7280',
-                            600: '#4b5563',
-                            700: '#374151',
-                            800: '#1f2937',
-                            900: '#111827'
-                        },
-                        'apple-blue': {
-                            500: '#007AFF',
-                            600: '#0056CC',
-                            700: '#003D99'
-                        },
-                        'blood-red': {
-                            500: '#DC2626',
-                            600: '#B91C1C',
-                            700: '#991B1B'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS (Local Build) -->
+    <link href="dist/tailwind.css" rel="stylesheet">
     <style>
         .game-card {
             transition: all 0.3s ease;
@@ -376,7 +346,7 @@
                                 ×
                             </button>
                             <div class="aspect-video bg-gray-900">
-                                <iframe src="${game.url}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+                                <iframe src="${game.url}" class="w-full h-full" frameborder="0" allowfullscreen allow="fullscreen; autoplay" title="Play game in modal"></iframe>
                             </div>
                         </div>
                         <div class="p-6">
@@ -387,7 +357,7 @@
                             </div>
                             <p class="text-gray-600 mb-4">${game.description}</p>
                             <div class="flex gap-3">
-                                <a href="${game.url}" target="_blank" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                                <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
                                     Play Full Screen
                                 </a>
                                 <button onclick="closeGameModal()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
@@ -418,7 +388,7 @@
             gamesGrid.innerHTML = gamesArray.map(([id, game]) => `
                 <div class="game-card rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openGame('${id}')">
                     <div class="relative h-48 overflow-hidden">
-                        <img src="${game.image}" alt="${game.name}" class="w-full h-full object-cover">
+                        <img src="${game.image}" alt="${game.name}" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1200" height="675">
                         ${game.tags.includes('HOT') ? '<div class="absolute top-2 left-2 game-tag px-2 py-1 rounded text-xs">HOT</div>' : ''}
                         ${game.tags.includes('NEW') ? '<div class="absolute top-2 left-2 game-tag px-2 py-1 rounded text-xs">NEW</div>' : ''}
                     </div>
