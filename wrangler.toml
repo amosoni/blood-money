@@ -1,7 +1,4 @@
-name = "bloodmoney-game"
-main = "dist"
-compatibility_date = "2023-01-01"
+pages_build_output_dir = "dist"
 
-[pages]
-framework = "react"
+[build]
 command = "npm run build"
