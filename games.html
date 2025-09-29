@@ -18,8 +18,8 @@
       gtag('config', 'G-1BWEW55QG5');
     </script>
     
-    <!-- Tailwind CSS (Local Build) -->
-    <link href="dist/tailwind.css" rel="stylesheet">
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .game-card {
             transition: all 0.3s ease;
@@ -279,7 +279,7 @@
                 description: 'Navigate through a haunted hospital and escape the horrors within.',
                 category: 'Escape Horror',
                 tags: ['Escape', 'Hospital', 'Horror'],
-                image: 'images/horror-hospital-escape.png'
+                image: 'images/Horror-Hospital-Escape.png'
             },
             'amnesia-true-subway-horror': {
                 name: 'Amnesia True Subway Horror',
@@ -295,7 +295,7 @@
                 description: 'Explore the eerie corridors of a silent asylum.',
                 category: 'Exploration Horror',
                 tags: ['Asylum', 'Exploration', 'Horror'],
-                image: 'images/silent-asylun.png'
+                image: 'images/Silent-Asylum.png'
             },
             'ghostscape': {
                 name: 'Ghostscape',
@@ -323,61 +323,9 @@
             }
         };
 
-        // Open game function
-        function openGame(gameId) {
-            const game = gamesData[gameId];
-            if (game) {
-                createGameModal(game);
-            }
-        }
-
-        // Create game modal
-        function createGameModal(game) {
-            const existingModal = document.getElementById('gameModal');
-            if (existingModal) {
-                existingModal.remove();
-            }
-
-            const modalHTML = `
-                <div id="gameModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-                    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
-                        <div class="relative">
-                            <button onclick="closeGameModal()" class="absolute top-4 right-4 z-10 bg-black bg-opacity-50 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-opacity-70">
-                                ×
-                            </button>
-                            <div class="aspect-video bg-gray-900">
-                                <iframe src="${game.url}" class="w-full h-full" frameborder="0" allowfullscreen allow="fullscreen; autoplay" title="Play game in modal"></iframe>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <h2 class="text-2xl font-bold mb-2">${game.name}</h2>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm">${game.category}</span>
-                                ${game.tags.map(tag => `<span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">${tag}</span>`).join('')}
-                            </div>
-                            <p class="text-gray-600 mb-4">${game.description}</p>
-                            <div class="flex gap-3">
-                                <a href="${game.url}" target="_blank" rel="noopener noreferrer" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
-                                    Play Full Screen
-                                </a>
-                                <button onclick="closeGameModal()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
-                                    Close
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            document.body.insertAdjacentHTML('beforeend', modalHTML);
-        }
-
-        // Close game modal
-        function closeGameModal() {
-            const modal = document.getElementById('gameModal');
-            if (modal) {
-                modal.remove();
-            }
+        // 点击跳转到本地详情页
+        function openDetail(gameId) {
+            window.location.href = `${gameId}.html`;
         }
 
         // Render games
@@ -386,13 +334,13 @@
             const gamesArray = Object.entries(games);
             
             gamesGrid.innerHTML = gamesArray.map(([id, game]) => `
-                <div class="game-card rounded-2xl shadow-lg overflow-hidden cursor-pointer" onclick="openGame('${id}')">
+                <a href="${id}.html" class="game-card rounded-2xl shadow-lg overflow-hidden block">
                     <div class="relative h-48 overflow-hidden">
                         <img src="${game.image}" alt="${game.name}" class="w-full h-full object-cover" loading="lazy" decoding="async" width="1200" height="675">
                         ${game.tags.includes('HOT') ? '<div class="absolute top-2 left-2 game-tag px-2 py-1 rounded text-xs">HOT</div>' : ''}
                         ${game.tags.includes('NEW') ? '<div class="absolute top-2 left-2 game-tag px-2 py-1 rounded text-xs">NEW</div>' : ''}
                     </div>
-                </div>
+                </a>
             `).join('');
         }
 
@@ -477,17 +425,7 @@
             document.getElementById('categoryFilter').addEventListener('change', filterAndSortGames);
             document.getElementById('sortBy').addEventListener('change', filterAndSortGames);
             
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    closeGameModal();
-                }
-            });
-            
-            document.addEventListener('click', function(e) {
-                if (e.target.id === 'gameModal') {
-                    closeGameModal();
-                }
-            });
+            // no modal listeners needed
         });
     </script>
 </body>

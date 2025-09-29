@@ -22,21 +22,54 @@
     
     
     
+    <!-- Contact Page -->
+    <url>
+        <loc>https://blood-money.top/contact.html</loc>
+        <lastmod>2025-01-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Privacy Policy -->
+    <url>
+        <loc>https://blood-money.top/privacy-policy.html</loc>
+        <lastmod>2025-01-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    
+    <!-- Terms of Service -->
+    <url>
+        <loc>https://blood-money.top/terms-of-service.html</loc>
+        <lastmod>2025-01-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+    
     <!-- About Page -->
     <url>
-        <loc>https://blood-money.top/#about</loc>
-        <lastmod>2025-01-27</lastmod>
+        <loc>https://blood-money.top/about.html</loc>
+        <lastmod>2025-01-30</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
     
-    <!-- Contact Page -->
+    <!-- Game Guide -->
     <url>
-        <loc>https://blood-money.top/#contact</loc>
-        <lastmod>2025-01-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.5</priority>
+        <loc>https://blood-money.top/game-guide.html</loc>
+        <lastmod>2025-01-30</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
     </url>
+    
+    <!-- Blood Money Games Online SEO Page -->
+    <url>
+        <loc>https://blood-money.top/blood-money-games-online.html</loc>
+        <lastmod>2025-01-30</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
     
     <!-- Individual Game Pages -->
     <url>

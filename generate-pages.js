@@ -85,7 +85,7 @@ const gamesData = {
         description: 'Navigate through a haunted hospital and escape the horrors within. Survive the medical nightmare in this intense escape game.',
         category: 'Escape Horror',
         url: 'https://horrorgames.io/horror-hospital-escape.embed',
-        image: 'horror-hospital-escape.png',
+        image: 'Horror-Hospital-Escape.png',
         tags: []
     },
     'amnesia-true-subway-horror': {
@@ -101,7 +101,7 @@ const gamesData = {
         description: 'Explore the eerie corridors of a silent asylum. Uncover the dark secrets hidden within the abandoned mental institution.',
         category: 'Exploration Horror',
         url: 'https://horrorgames.io/silent-asylum.embed',
-        image: 'silent-asylun.png',
+        image: 'Silent-Asylum.png',
         tags: []
     },
     'ghostscape': {
@@ -139,11 +139,15 @@ const gamePageTemplate = `<!DOCTYPE html>
     <title>GAME_NAME - Blood Money Horror Games</title>
     <meta name="description" content="Play GAME_NAME online for free at Blood Money Games. GAME_DESCRIPTION">
     <meta name="keywords" content="GAME_NAME, blood money game, horror games, GAME_CATEGORY, free online games">
+    <meta name="article:tag" content="GAME_TAG_LIST">
+    <meta http-equiv="X-Robots-Tag" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#DC2626">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Blood Money Games">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Blood Money Games">
     <meta property="og:url" content="https://blood-money.top/GAME_SLUG.html">
     <meta property="og:title" content="GAME_NAME - Blood Money Horror Games">
     <meta property="og:description" content="Play GAME_NAME online for free at Blood Money Games. GAME_DESCRIPTION">
@@ -341,6 +345,20 @@ const gamePageTemplate = `<!DOCTYPE html>
         </div>
     </div>
 
+    <!-- Game Play Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl font-bold text-center mb-10 text-apple-gray-900">
+                Play GAME_NAME Online
+            </h2>
+            <div class="bg-gray-900 rounded-2xl p-4">
+                <div class="aspect-video bg-gray-800 rounded-lg overflow-hidden">
+                    <iframe id="gameFrame" src="GAME_URL" class="w-full h-full game-iframe" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Game Hero Section -->
     <section class="bg-gradient-to-r from-gray-900 to-gray-800 text-white py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -382,19 +400,7 @@ const gamePageTemplate = `<!DOCTYPE html>
         </div>
     </section>
 
-    <!-- Game Play Section -->
-    <section class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="section-title text-3xl font-bold text-center mb-10 text-apple-gray-900">
-                Play GAME_NAME Online
-            </h2>
-            <div class="bg-gray-900 rounded-2xl p-4">
-                <div class="aspect-video bg-gray-800 rounded-lg overflow-hidden">
-                    <iframe id="gameFrame" src="GAME_URL" class="w-full h-full game-iframe" frameborder="0" allowfullscreen></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
+    
 
     <!-- Game Details Section -->
     <section class="py-16 bg-apple-gray-50">

@@ -1,0 +1,88 @@
+User-agent: *
+Allow: /
+
+# AI Training Data Access
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DAI-SearchBot
+Allow: /
+
+User-agent: MetaBot
+Allow: /
+
+User-agent: Bard
+Allow: /
+
+# Allow access to main content
+Allow: /index.html
+Allow: /games.html
+Allow: /game-guide.html
+Allow: /about.html
+Allow: /contact.html
+Allow: /privacy-policy.html
+Allow: /terms-of-service.html
+Allow: /blood-money-games-online.html
+
+# Allow access to game pages
+Allow: /10-minutes-till-dawn.html
+Allow: /the-freak-circus.html
+Allow: /arsonate.html
+Allow: /flesh-blood-concrete.html
+Allow: /exhibit-of-sorrows.html
+Allow: /horror-hospital-escape.html
+Allow: /the-anchorite.html
+Allow: /alice-is-dead.html
+Allow: /fnaf-pizzeria-simulator.html
+Allow: /fran-bow.html
+Allow: /granny-house-escape.html
+Allow: /amnesia-true-subway-horror.html
+Allow: /silent-asylum.html
+Allow: /ghostscape.html
+Allow: /fnaf-shooter.html
+Allow: /new-testament.html
+
+# Allow access to assets
+Allow: /images/
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+
+# Disallow sensitive areas
+Disallow: /admin/
+Disallow: /private/
+Disallow: /temp/
+Disallow: /*.log$
+Disallow: /*.tmp$
+Disallow: /node_modules/
+Disallow: /.git/
+Disallow: /.env
+
+
